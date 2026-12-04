@@ -2,7 +2,9 @@
 // Echte Dateien aus public/audio/ haben Vorrang; fehlen sie, spielt ein synthetischer Platzhalter.
 
 export class AudioEngine {
-  constructor() {
+  // base: wo die Klänge liegen. Auf dem Spiel-Server '/audio/', in der Sonora-Web-App 'audio/' (relativ).
+  constructor({ base = '/audio/' } = {}) {
+    this.base = base;
     this.ctx = null;
     this.manifest = null;
     this.buffers = new Map();
@@ -22,15 +24,23 @@ export class AudioEngine {
   }
   hasCustom(kind, id) { return this.custom.has(`${kind}:${id}`); }
 
+  // Einmal laden; wer währenddessen spielen will, wartet auf dasselbe Laden (sonst Platzhalter statt Datei)
   async init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') await this.ctx.resume(); return; }
+    if (this.ready) { await this.ready; if (this.ctx.state === 'suspended') await this.ctx.resume(); return; }
+    this.ready = this.boot();
+    await this.ready;
+  }
+
+  async boot() {
     this.ctx = new (window.AudioContext || window.webkitAudioContext)();
     this.master = this.ctx.createGain();
     this.master.connect(this.ctx.destination);
     this.bedBus = this.ctx.createGain(); this.bedBus.connect(this.master);
     this.sfxBus = this.ctx.createGain(); this.sfxBus.connect(this.master);
-    this.manifest = await fetch('/audio/manifest.json').then((r) => r.json());
-    const { files } = await fetch('/api/audio-files').then((r) => r.json()).catch(() => ({ files: [] }));
+    this.manifest = await fetch(`${this.base}manifest.json`).then((r) => r.json());
+    // Spiel-Server liefert die Liste live; statische Seiten bringen sie als files.json mit
+    const list = this.base === '/audio/' ? '/api/audio-files' : `${this.base}files.json`;
+    const files = await fetch(list).then((r) => r.json()).then((j) => j.files || []).catch(() => []);
     this.available = new Set(files);
     // Gleicher Name, andere Endung zählt auch: beds/tavern.mp3 statt beds/tavern.ogg
     this.byBase = new Map(files.map((f) => [f.replace(/\.[^./]+$/, ''), f]));
@@ -43,7 +53,7 @@ export class AudioEngine {
     if (this.buffers.has(path)) return this.buffers.get(path);
     if (this.missing.has(path)) return null;
     try {
-      const res = await fetch(`/audio/${path}`);
+      const res = await fetch(`${this.base}${path}`);
       if (!res.ok) throw new Error(res.status);
       const buf = await this.ctx.decodeAudioData(await res.arrayBuffer());
       this.buffers.set(path, buf);

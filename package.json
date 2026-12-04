@@ -4,7 +4,8 @@
   "description": "Das Hörspiel, in dem ihr mitspielt – KI-Moderator für Tischrunden",
   "scripts": {
     "test": "node --test",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "build:sonora": "node scripts/build-sonora.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

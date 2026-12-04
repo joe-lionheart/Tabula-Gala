@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonora · der Tisch, der mitklingt</title>
+  <meta name="description" content="Du erzählst, Sonora hört Stichworte und spielt Klang: Wirtshaus, Moor, Kampf, Glocke. Kostenlos im Browser, auf Deutsch.">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%235fbf8f%22/%3E%3Cpath d=%22M30 60 Q50 20 70 60%22 stroke=%22%230d1220%22 stroke-width=%228%22 fill=%22none%22/%3E%3C/svg%3E">
+  <style>
+    .sonora h1 { margin-bottom: .1rem; }
+    .sonora .lead { margin-top: 0; }
+    .sonora .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .6rem 0 1rem; }
+    .sonora .how div { border: 1px solid #2a3350; border-radius: .6rem; padding: .5rem .7rem; }
+    .sonora .how b { color: var(--green); margin-right: .3rem; }
+    @media (max-width: 700px) { .sonora .how { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap wide sonora">
+    <div class="row" style="justify-content: space-between">
+      <div>
+        <h1>Sonora <small class="muted">der Tisch, der mitklingt</small></h1>
+        <p class="muted lead">Du erzählst. Sonora hört Stichworte und spielt den passenden Klang.</p>
+      </div>
+      <button class="primary" id="unlock">Ton einschalten</button>
+    </div>
+
+    <div class="how">
+      <div><b>1</b>„Ton einschalten“ und „Zuhören: an“ drücken. Mikrofon erlauben.</div>
+      <div><b>2</b>Erzählen wie immer: „Ihr betretet das Wirtshaus …“, „die Glocke schlägt“.</div>
+      <div><b>3</b>Oder einfach Tasten drücken. Eigene Klänge kannst du auf jede Taste legen.</div>
+    </div>
+
+    <div class="grid2">
+      <section>
+        <div class="card">
+          <h2>Klang auf Zuruf</h2>
+          <div class="row">
+            <button class="primary" id="btnMic">Zuhören: aus</button>
+            <span class="pill" id="micState">aus</span>
+          </div>
+          <label class="row" style="margin-top:.5rem"><input type="checkbox" id="auto" checked style="width:auto"> sofort abspielen <small class="muted">(aus: nur vorschlagen)</small></label>
+          <div class="interim" id="interim"></div>
+          <h3 style="margin-top:.7rem">Erkannt</h3>
+          <div id="heard" class="heard"><p class="muted small">Noch nichts.</p></div>
+          <details style="margin-top:.6rem">
+            <summary>Stichworte bearbeiten</summary>
+            <p class="muted small">Pro Klang: Wörter mit Komma getrennt. Ab 4 Buchstaben reicht der Wortanfang („glocke“ trifft auch „Glocken“).</p>
+            <div id="triggers"></div>
+            <div class="row" style="margin-top:.4rem">
+              <select id="newSound" class="grow"></select>
+              <input id="newWords" class="grow" placeholder="Wörter, z. B. drache, schwingen">
+              <button id="btnAddTrigger">Dazu</button>
+            </div>
+            <button id="btnResetTriggers" style="margin-top:.4rem">Auf Standard zurücksetzen</button>
+          </details>
+          <p class="muted small" style="margin-top:.6rem">Zuhören klappt in Chrome und Edge (die Spracherkennung läuft dort über Google-Server). Sonora selbst speichert nichts von dem, was du sagst. Tasten gehen in jedem Browser.</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <div class="row" style="justify-content: space-between">
+            <h2>Soundboard</h2>
+            <label class="row small"><input type="checkbox" id="assign" style="width:auto"> eigene Klänge zuordnen</label>
+          </div>
+          <p class="muted small hidden" id="assignHint">Tippe eine Taste und wähle eine Audiodatei von diesem Gerät. Sie bleibt nur in diesem Browser. Nochmal tippen = zurück zum Standard.</p>
+          <h3>Teppich (Ort, Stimmung)</h3>
+          <div class="tiles" id="beds"></div>
+          <h3 style="margin-top:.7rem">Effekte</h3>
+          <div class="sfxgrid" id="sfx"></div>
+          <div class="row" style="margin-top:.7rem">
+            <label class="grow">Teppich <input id="volBed" type="range" min="0" max="1" step="0.05" value="1"></label>
+            <label class="grow">Effekte <input id="volSfx" type="range" min="0" max="1" step="0.05" value="1"></label>
+          </div>
+          <input type="file" id="filePick" accept="audio/*" class="hidden">
+        </div>
+      </section>
+    </div>
+    <p class="muted small" style="text-align:center">Sonora (Arbeitstitel) · eine Tabula-Gala-Werkstatt · © 2026, alle Rechte vorbehalten · Klänge: CC0 von OpenGameArt (RandomMind, LokiF, congusbongus, JaggedStone, artisticdude) und Kenney.nl · fehlende Klänge sind vorläufige Platzhalter</p>
+  </main>
+  <script type="module" src="js/sonora.js"></script>
+</body>
+</html>

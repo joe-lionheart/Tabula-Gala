@@ -3,6 +3,7 @@
 Das Hörspiel, in dem ihr mitspielt. Ein KI-Moderator erzählt, führt die Nebenfiguren und spielt Klänge ein. Die Runde sitzt am Tisch, redet einfach und würfelt am Handy.
 
 Daneben gibt es eine eigenständige zweite Version ohne KI: **GMSB · Gamemaster Soundboard** (siehe unten).
+Als eigenständige Website ohne Server gibt es außerdem **Sonora** (Arbeitstitel): nur Klang auf Zuruf und Soundboard, siehe [`docs/SONORA.md`](docs/SONORA.md).
 
 Interner Projektname: Tischleiter. Regeln: Kernmechanik v0.5 (Projektwissen, Datei 06).
 
